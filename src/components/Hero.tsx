@@ -9,7 +9,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onContactClick }: HeroProps) {
-  const [projectsCount, setProjectsCount] = useState<number>(0);
+  const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
 

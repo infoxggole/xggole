@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Code, Sparkles, QrCode } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Code, Sparkles, QrCode, Wrench } from 'lucide-react';
 
 interface ProjectsPageProps {
   onContactClick: () => void;
@@ -8,6 +8,14 @@ interface ProjectsPageProps {
 export default function ProjectsPage({ onContactClick }: ProjectsPageProps) {
   // Projects List
   const projects = [
+    {
+      title: "Gramin Seba",
+      category: "Local Service Platform",
+      description: "A hyper-local digital directory platform connecting skilled tradespeople and local services across districts in West Bengal.",
+      tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Cloudflare Pages"],
+      icon: <Wrench className="text-cyan-400" size={32} />,
+      liveUrl: "https://seba.xggole.com",
+    },
     {
       title: "Smart QR Code & POS Tool",
       category: "Web Application / Business Tool",
