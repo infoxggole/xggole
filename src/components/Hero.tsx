@@ -7,12 +7,13 @@ interface HeroProps {
   onContactClick: () => void;
 }
 
-const HERO_VIDEO_URL = 'https://nwgcbesmdftibxjwntty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
+const HERO_VIDEO_URL = 'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
 
 export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     async function fetchStats() {
@@ -42,18 +43,23 @@ export default function Hero({ onContactClick }: HeroProps) {
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-zinc-950">
-      {/* --- Background Video & Light Overlay --- */}
+    <section className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-zinc-950 via-slate-900 to-cyan-950/30">
+      {/* --- Background Video & Overlay --- */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
         <video
-          src={HERO_VIDEO_URL}
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          className="w-full h-full object-cover opacity-90"
-        />
+          preload="auto"
+          onCanPlay={() => setVideoReady(true)}
+          onError={() => setVideoReady(false)}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${
+            videoReady ? 'opacity-90' : 'opacity-0'
+          }`}
+        >
+          <source src={HERO_VIDEO_URL} type="video/mp4" />
+        </video>
 
         {/* ভিডিও স্পষ্ট রাখার জন্য হালকা ওভারলে */}
         <div className="absolute inset-0 bg-black/30" />
