@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-// আপনার supabase client ফাইলটি এখানে ইমপোর্ট করুন
 import { supabase } from '../lib/supabase';
 
 interface HeroProps {
   onContactClick: () => void;
 }
 
-const HERO_VIDEO_URL = 'https://nwgcbesmdftibxjwntty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
+const HERO_VIDEO_URL = 'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
 
 export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
@@ -18,14 +17,12 @@ export default function Hero({ onContactClick }: HeroProps) {
   useEffect(() => {
     async function fetchStats() {
       try {
-        // ১. প্রজেক্টের সংখ্যা বের করা
         const { count: projCount } = await supabase
-          .from('projects') // এখানে আপনার টেবিলের নাম দিন
+          .from('projects')
           .select('*', { count: 'exact', head: true });
 
-        // ২. ক্লায়েন্ট রেটিং বা রিভিউয়ের গড় বের করা
         const { data: reviews } = await supabase
-          .from('review') // এখানে আপনার রিভিউ টেবিলের নাম দিন
+          .from('review')
           .select('rating');
 
         if (projCount) setProjectsCount(projCount);
@@ -46,23 +43,7 @@ export default function Hero({ onContactClick }: HeroProps) {
 
   return (
     <section className="relative h-screen w-full overflow-hidden bg-zinc-950">
-      {/* CSS Animations */}
-      <style>
-        {`
-          @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-          }
-          .typing-text {
-            display: inline-block;
-            overflow: hidden;
-            white-space: nowrap;
-            animation: typing 3.5s steps(40, end) forwards;
-          }
-        `}
-      </style>
-
-      {/* --- Background Video & Overlay --- */}
+      {/* --- Background Video & Dark Overlay --- */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
         <video
           autoPlay
@@ -75,66 +56,63 @@ export default function Hero({ onContactClick }: HeroProps) {
           <source src={HERO_VIDEO_URL} type="video/mp4" />
         </video>
 
-        {/* টেক্সট ও বাটন স্পষ্ট রাখার জন্য হালকা ডার্ক ওভারলে */}
-        <div className="absolute inset-0 bg-black/45" />
+        {/* ভিডিওর বড় লেখার ওপর ফোকাস রেখে সামনের টেক্সট পরিষ্কার রাখার ওভারলে */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
       </div>
 
-      {/* --- Main Content --- */}
-      <div className="relative z-20 h-full flex flex-col items-center justify-center px-4">
-        <div className="text-center max-w-4xl">
-          <h1 className="text-4xl md:text-7xl font-bold text-white mb-8">
-            <span className="inline-block px-6 py-2 border-2 border-slate-300 rounded-full bg-gradient-to-r from-slate-100 to-slate-400 text-black mb-4 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-              Transform
-            </span>
-            <br />
-            <span className="typing-text bg-gradient-to-r from-cyan-400 via-white to-blue-400 bg-clip-text text-transparent">
-              Your Vision Into Reality
-            </span>
-          </h1>
-
-          <h2 className="text-xl md:text-2xl font-semibold text-cyan-400 mb-4 mt-6 tracking-wide">
+      {/* --- Clean Foreground Layout --- */}
+      <div className="relative z-20 h-full flex flex-col justify-between items-center px-6 pt-28 pb-16 text-center">
+        {/* Top Minimal Title */}
+        <div className="max-w-3xl mx-auto">
+          <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-3">
             AI-Powered Web & Mobile App Development
-          </h2>
-
-          <p className="text-gray-300 text-base md:text-lg mb-12 max-w-2xl mx-auto leading-relaxed">
-            Empower your business with intelligent digital solutions. At XGGOLE, we combine advanced AI technology with premium Web/App development and complete Corporate Identity Suites to build the future of your brand.
           </p>
+          <h1 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
+            Transform Your Vision Into Reality
+          </h1>
+        </div>
 
-          <div className="flex gap-6 justify-center">
+        {/* Center left open so background kinetic typography breathes */}
+        <div className="flex-1" />
+
+        {/* Bottom Actions & Stats */}
+        <div className="flex flex-col items-center gap-8 w-full max-w-4xl">
+          <div className="flex flex-wrap gap-4 md:gap-6 justify-center">
             <Link
               to="/work"
-              className="px-8 py-4 bg-white text-black font-semibold rounded-full transition-all duration-500 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] active:scale-95"
+              className="px-7 py-3.5 bg-white text-black text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,255,255,0.35)] active:scale-95"
             >
               My Development Workflow
             </Link>
             <Link
               to="/projects"
-              className="px-8 py-4 border-2 border-white/25 text-white font-semibold rounded-full transition-all duration-500 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:scale-110 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] active:scale-95 text-center inline-block"
+              className="px-7 py-3.5 bg-black/50 backdrop-blur-sm border border-white/30 text-white text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] active:scale-95"
             >
               Explore Projects
             </Link>
           </div>
-        </div>
 
-        {/* Social Proof Bar - Dynamic */}
-        <div className="absolute bottom-12 w-full flex justify-center items-center gap-6 md:gap-12 text-gray-300 text-sm md:text-base opacity-80">
-          <span className="flex items-center gap-2">
-            <span className="text-cyan-400 font-bold">{loading ? '...' : `${projectsCount}+`}</span> Projects Done
-          </span>
-          <div className="w-[1px] h-4 bg-gray-600"></div>
-          <span className="flex items-center gap-2">
-            <span className="text-cyan-400 font-bold">{loading ? '...' : avgRating}</span> Client Rating
-          </span>
-          <div className="w-[1px] h-4 bg-gray-600"></div>
-          <span className="flex items-center gap-2">Clients</span>
+          {/* Social Proof Bar - Dynamic */}
+          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-gray-300 text-xs md:text-sm">
+            <span className="flex items-center gap-2">
+              <span className="text-cyan-400 font-bold">{loading ? '...' : `${projectsCount}+`}</span> Projects Done
+            </span>
+            <div className="w-[1px] h-4 bg-white/20" />
+            <span className="flex items-center gap-2">
+              <span className="text-cyan-400 font-bold">{loading ? '...' : avgRating}</span> Client Rating
+            </span>
+            <div className="w-[1px] h-4 bg-white/20" />
+            <span className="flex items-center gap-2">Clients</span>
+          </div>
         </div>
       </div>
 
       <button
         onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
+        aria-label="Scroll to services"
         className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 hover:text-cyan-400 transition-colors animate-bounce z-30"
       >
-        <ChevronDown size={32} />
+        <ChevronDown size={28} />
       </button>
     </section>
   );
