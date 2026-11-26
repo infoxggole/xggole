@@ -13,7 +13,6 @@ export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
-  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     async function fetchStats() {
@@ -52,11 +51,7 @@ export default function Hero({ onContactClick }: HeroProps) {
           muted
           playsInline
           preload="auto"
-          onCanPlay={() => setVideoReady(true)}
-          onError={() => setVideoReady(false)}
-          className={`w-full h-full object-cover transition-opacity duration-500 ${
-            videoReady ? 'opacity-90' : 'opacity-0'
-          }`}
+          className="w-full h-full object-cover opacity-90"
         >
           <source src={HERO_VIDEO_URL} type="video/mp4" />
         </video>
