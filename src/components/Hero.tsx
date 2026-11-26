@@ -43,28 +43,27 @@ export default function Hero({ onContactClick }: HeroProps) {
 
   return (
     <section className="relative h-screen w-full overflow-hidden bg-zinc-950">
-      {/* --- Background Video & Dark Overlay --- */}
+      {/* --- Background Video & Light Overlay --- */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
         <video
+          src={HERO_VIDEO_URL}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover"
-        >
-          <source src={HERO_VIDEO_URL} type="video/mp4" />
-        </video>
+          preload="metadata"
+          className="w-full h-full object-cover opacity-90"
+        />
 
-        {/* ভিডিওর বড় লেখার ওপর ফোকাস রেখে সামনের টেক্সট পরিষ্কার রাখার ওভারলে */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
+        {/* ভিডিও স্পষ্ট রাখার জন্য হালকা ওভারলে */}
+        <div className="absolute inset-0 bg-black/30" />
       </div>
 
       {/* --- Clean Foreground Layout --- */}
       <div className="relative z-20 h-full flex flex-col justify-between items-center px-6 pt-28 pb-16 text-center">
         {/* Top Minimal Title */}
-        <div className="max-w-3xl mx-auto">
-          <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-3">
+        <div className="max-w-3xl mx-auto bg-black/40 backdrop-blur-[2px] px-5 py-3 rounded-2xl">
+          <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-2">
             AI-Powered Web & Mobile App Development
           </p>
           <h1 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
@@ -72,11 +71,10 @@ export default function Hero({ onContactClick }: HeroProps) {
           </h1>
         </div>
 
-        {/* Center left open so background kinetic typography breathes */}
         <div className="flex-1" />
 
         {/* Bottom Actions & Stats */}
-        <div className="flex flex-col items-center gap-8 w-full max-w-4xl">
+        <div className="flex flex-col items-center gap-6 w-full max-w-4xl">
           <div className="flex flex-wrap gap-4 md:gap-6 justify-center">
             <Link
               to="/work"
@@ -86,14 +84,14 @@ export default function Hero({ onContactClick }: HeroProps) {
             </Link>
             <Link
               to="/projects"
-              className="px-7 py-3.5 bg-black/50 backdrop-blur-sm border border-white/30 text-white text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] active:scale-95"
+              className="px-7 py-3.5 bg-black/60 backdrop-blur-sm border border-white/30 text-white text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] active:scale-95"
             >
               Explore Projects
             </Link>
           </div>
 
           {/* Social Proof Bar - Dynamic */}
-          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-gray-300 text-xs md:text-sm">
+          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-gray-200 text-xs md:text-sm bg-black/40 px-5 py-2 rounded-full">
             <span className="flex items-center gap-2">
               <span className="text-cyan-400 font-bold">{loading ? '...' : `${projectsCount}+`}</span> Projects Done
             </span>
@@ -110,7 +108,7 @@ export default function Hero({ onContactClick }: HeroProps) {
       <button
         onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
         aria-label="Scroll to services"
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 hover:text-cyan-400 transition-colors animate-bounce z-30"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 hover:text-cyan-400 transition-colors animate-bounce z-30"
       >
         <ChevronDown size={28} />
       </button>
