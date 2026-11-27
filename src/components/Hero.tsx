@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -14,21 +14,6 @@ export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    if (videoEl) {
-      videoEl.muted = true;
-      videoEl.load();
-      const playPromise = videoEl.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Autoplay policy or buffering fallback
-        });
-      }
-    }
-  }, []);
 
   useEffect(() => {
     async function fetchStats() {
@@ -58,27 +43,24 @@ export default function Hero({ onContactClick }: HeroProps) {
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-zinc-950 via-slate-900 to-cyan-950/30">
-      {/* --- Background Video & Overlay --- */}
-      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="w-full h-full object-cover opacity-90"
-        >
-          <source src={HERO_VIDEO_URL} type="video/mp4" />
-        </video>
+    <section className="relative h-screen w-full overflow-hidden bg-black">
+      {/* --- Background Video (কোনো z-index ব্লক ছাড়া) --- */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src={HERO_VIDEO_URL} type="video/mp4" />
+      </video>
 
-        {/* ভিডিও স্পষ্ট রাখার জন্য হালকা ওভারলে */}
-        <div className="absolute inset-0 bg-black/30" />
-      </div>
+      {/* --- হালকা ডার্ক ওভারলে (যাতে লেখা স্পষ্ট থাকে ও ভিডিও দেখা যায়) --- */}
+      <div className="absolute inset-0 bg-black/35 pointer-events-none" />
 
       {/* --- Clean Foreground Layout --- */}
-      <div className="relative z-20 h-full flex flex-col justify-between items-center px-6 pt-28 pb-16 text-center">
+      <div className="relative z-10 h-full flex flex-col justify-between items-center px-6 pt-28 pb-16 text-center">
         {/* Top Minimal Title */}
         <div className="max-w-3xl mx-auto bg-black/40 backdrop-blur-[2px] px-5 py-3 rounded-2xl">
           <p className="text-xs md:text-sm uppercase tracking-[0.25em] text-cyan-400 font-semibold mb-2">
@@ -126,7 +108,7 @@ export default function Hero({ onContactClick }: HeroProps) {
       <button
         onClick={() => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' })}
         aria-label="Scroll to services"
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 hover:text-cyan-400 transition-colors animate-bounce z-30"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 hover:text-cyan-400 transition-colors animate-bounce z-20"
       >
         <ChevronDown size={28} />
       </button>
