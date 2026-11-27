@@ -8,7 +8,7 @@ interface HeroProps {
 }
 
 const HERO_VIDEO_URL =
-  'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
+  'https://nwgcbesmdftibxjwntty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
 
 export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
