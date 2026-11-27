@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -8,12 +8,20 @@ interface HeroProps {
 }
 
 const HERO_VIDEO_URL =
-  'https://nwgcbesmdftibxjwntty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
+  'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
 
 export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+    el.play().catch(() => {});
+  }, []);
 
   useEffect(() => {
     async function fetchStats() {
@@ -43,9 +51,10 @@ export default function Hero({ onContactClick }: HeroProps) {
   }, []);
 
   return (
-    <section className="relative min-h-[100dvh] w-full overflow-hidden bg-black flex flex-col">
-      {/* --- Background Video --- */}
+    <section className="relative w-full h-[100dvh] min-h-[560px] overflow-hidden bg-black select-none">
+      {/* Background Video: মোবাইল ও ডেস্কটপ উভয় স্ক্রিনে ফুল-ব্লিড কভার */}
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted
@@ -56,42 +65,40 @@ export default function Hero({ onContactClick }: HeroProps) {
         <source src={HERO_VIDEO_URL} type="video/mp4" />
       </video>
 
-      {/* --- হালকা ডার্ক ওভারলে --- */}
+      {/* হালকা ডার্ক ওভারলে */}
       <div className="absolute inset-0 bg-black/35 pointer-events-none" />
 
-      {/* --- Mobile & Desktop Responsive Foreground Layout --- */}
-      <div className="relative z-10 flex-1 flex flex-col justify-between items-center px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
-        {/* Top Minimal Title */}
-        <div className="w-full max-w-3xl mx-auto bg-black/45 backdrop-blur-[2px] px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl">
-          <p className="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.18em] sm:tracking-[0.25em] text-cyan-400 font-semibold mb-1.5 sm:mb-2">
+      {/* Foreground Layout */}
+      <div className="relative z-10 h-full w-full flex flex-col justify-between items-center px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
+        {/* Top Title */}
+        <div className="w-full max-w-3xl mx-auto bg-black/45 backdrop-blur-[2px] px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl">
+          <p className="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.18em] sm:tracking-[0.25em] text-cyan-400 font-semibold mb-1 sm:mb-2">
             AI-Powered Web & Mobile App Development
           </p>
-          <h1 className="text-xl sm:text-2xl md:text-4xl font-bold text-white tracking-tight leading-snug">
+          <h1 className="text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight leading-snug">
             Transform Your Vision Into Reality
           </h1>
         </div>
 
-        <div className="flex-1 min-h-4" />
-
         {/* Bottom Actions & Stats */}
-        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full max-w-4xl">
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center w-full sm:w-auto">
+        <div className="flex flex-col items-center gap-3.5 sm:gap-6 w-full max-w-4xl">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center w-full max-w-xs sm:max-w-none">
             <Link
               to="/work"
-              className="px-5 py-3 sm:px-7 sm:py-3.5 bg-white text-black text-xs sm:text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,255,255,0.35)] active:scale-95"
+              className="px-5 py-2.5 sm:px-7 sm:py-3.5 bg-white text-black text-xs sm:text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,255,255,0.35)] active:scale-95"
             >
               My Development Workflow
             </Link>
             <Link
               to="/projects"
-              className="px-5 py-3 sm:px-7 sm:py-3.5 bg-black/60 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] active:scale-95"
+              className="px-5 py-2.5 sm:px-7 sm:py-3.5 bg-black/60 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)] active:scale-95"
             >
               Explore Projects
             </Link>
           </div>
 
           {/* Social Proof Bar - Dynamic */}
-          <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-8 text-gray-200 text-[11px] sm:text-xs md:text-sm bg-black/45 px-4 py-2 rounded-full">
+          <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-8 text-gray-200 text-[11px] sm:text-xs md:text-sm bg-black/45 px-4 py-2 rounded-full">
             <span className="flex items-center gap-1.5">
               <span className="text-cyan-400 font-bold">{loading ? '...' : `${projectsCount}+`}</span> Projects Done
             </span>
