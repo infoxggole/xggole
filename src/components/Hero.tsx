@@ -52,7 +52,7 @@ export default function Hero({ onContactClick }: HeroProps) {
 
   return (
     <section className="relative w-full h-[100dvh] min-h-[560px] overflow-hidden bg-black select-none">
-      {/* Background Video: মোবাইল ও ডেস্কটপ উভয় স্ক্রিনে ফুল-ব্লিড কভার */}
+      {/* Background Video: ডেস্কটপে ফুল-ব্লিড, মোবাইলে ব্যালেন্সড ফিট */}
       <video
         ref={videoRef}
         autoPlay
@@ -60,7 +60,7 @@ export default function Hero({ onContactClick }: HeroProps) {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="w-full h-full object-contain sm:object-cover object-center"
       >
         <source src={HERO_VIDEO_URL} type="video/mp4" />
       </video>
@@ -69,7 +69,7 @@ export default function Hero({ onContactClick }: HeroProps) {
       <div className="absolute inset-0 bg-black/35 pointer-events-none" />
 
       {/* Foreground Layout */}
-      <div className="relative z-10 h-full w-full flex flex-col justify-between items-center px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
+      <div className="absolute inset-0 z-10 h-full w-full flex flex-col justify-between items-center px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16 text-center">
         {/* Top Title */}
         <div className="w-full max-w-3xl mx-auto bg-black/45 backdrop-blur-[2px] px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-2xl">
           <p className="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.18em] sm:tracking-[0.25em] text-cyan-400 font-semibold mb-1 sm:mb-2">
