@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -7,12 +7,28 @@ interface HeroProps {
   onContactClick: () => void;
 }
 
-const HERO_VIDEO_URL = 'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
+const HERO_VIDEO_URL =
+  'https://nwgchesmdftibxjwrtty.supabase.co/storage/v1/object/public/videos/xggole.mp4';
 
 export default function Hero({ onContactClick }: HeroProps) {
   const [projectsCount, setProjectsCount] = useState<number>(2);
   const [avgRating, setAvgRating] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (videoEl) {
+      videoEl.muted = true;
+      videoEl.load();
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Autoplay policy or buffering fallback
+        });
+      }
+    }
+  }, []);
 
   useEffect(() => {
     async function fetchStats() {
@@ -46,6 +62,7 @@ export default function Hero({ onContactClick }: HeroProps) {
       {/* --- Background Video & Overlay --- */}
       <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
